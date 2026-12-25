@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <title>3-Tier Prod Dashboard</title>
+</head>
+
+<body style="font-family: sans-serif; padding: 2rem;">
+	<h1>Production 3-Tier App</h1>
+	<button onclick="loadTasks()">Load Tasks from Backend</button>
+	<ul id="task-list"></ul>
+
+
+	<script>
+		async function loadTasks() {
+			const res = await fetch('/api/takss');
+			const tasks = await res.json();
+			document.getElementById('task-list').innerHTML = tasks.map(t => `<li>#${t.id}: ${t.title}</li>`).join('');
+		}
+	</script>
+</body>
+</html>
+
